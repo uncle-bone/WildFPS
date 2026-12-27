@@ -1,8 +1,8 @@
 # WildFPS
 
-> **[Download WildFPS 3.0.3 - Latest Stable](https://github.com/uncle-bone/WildFPS/releases/download/v3.0.3/WildFPS-3.0.3.zip)** ([release notes](https://github.com/uncle-bone/WildFPS/releases/tag/v3.0.3))
+> **[Download WildFPS 3.1.0 - Latest Stable](https://github.com/uncle-bone/WildFPS/releases/download/v3.1.0/WildFPS-3.1.0.zip)** ([release notes](https://github.com/uncle-bone/WildFPS/releases/tag/v3.1.0))
 
-**Latest stable release: WildFPS 3.0.3 for World of Warcraft Forever (interface 16001, 16002).**
+**Latest stable release: WildFPS 3.1.0 for World of Warcraft Forever (interface 16001, 16002).**
 The package contains one install folder, `WildFPS`.
 
 WildFPS is built on **Forever Smart Graphics 1.1.1** and includes the stutter monitoring of **StutterAlert 1.2.4** as one addon. Both are used with the authors' permission. There is one addon, one window, one settings table and one icon. You do not run StutterAlert beside WildFPS.
@@ -10,7 +10,7 @@ WildFPS is built on **Forever Smart Graphics 1.1.1** and includes the stutter mo
 ## Features
 
 - **Smart graphics profiles:** Graphics: Overview, Profiles, Locations and Smart mode. Each place uses its own profile, or one profile everywhere. Presets run from FPS to Ultra.
-- **Smart mode:** Starts from the place's profile and holds your target FPS. It learns each zone, lowers or raises settings as needed, and never changes settings in combat.
+- **Smart mode:** Starts from the place's profile and holds your target FPS. It learns each zone, lowers or raises settings as needed, and never changes settings in combat. An option turns friendly nameplates off in cities while Smart mode is on, and puts your own nameplate setting back when you leave.
 - **Find my best settings:** Measures what each setting costs on this computer and builds a profile for your target FPS.
 - **Restore:** Puts back the graphics settings you had before WildFPS.
 - **Built-in performance monitor:** Watches frame times and addon cost. It records stutters, names the addon likely behind them, watches Lua errors and blocked actions, and gives advice. You can monitor it on the new **Performance** page.
@@ -21,10 +21,10 @@ WildFPS is built on **Forever Smart Graphics 1.1.1** and includes the stutter mo
 
 Install the `WildFPS` folder from the ZIP into your `Interface/AddOns` folder. Do not install the ZIP file itself.
 
-- [WildFPS 3.0.3](https://github.com/uncle-bone/WildFPS/releases/download/v3.0.3/WildFPS-3.0.3.zip)
-- [Release notes](https://github.com/uncle-bone/WildFPS/releases/tag/v3.0.3)
+- [WildFPS 3.1.0](https://github.com/uncle-bone/WildFPS/releases/download/v3.1.0/WildFPS-3.1.0.zip)
+- [Release notes](https://github.com/uncle-bone/WildFPS/releases/tag/v3.1.0)
 
-Remove the old `WildCity`, `ForeverSmartGraphics`, `StutterAlert` and old `WildFPS` folders before you install WildFPS 3.0.3. Do not run them side by side. On first login, WildFPS copies your Forever Smart Graphics settings and your StutterAlert history once.
+Remove the old `WildCity`, `ForeverSmartGraphics`, `StutterAlert` and old `WildFPS` folders before you install WildFPS 3.1.0. Do not run them side by side. On first login, WildFPS copies your Forever Smart Graphics settings and your StutterAlert history once.
 
 ## Open the window
 

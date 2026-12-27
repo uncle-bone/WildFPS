@@ -267,6 +267,8 @@ UI.L = {
 	HEALTH_OUTSIDE = "Another addon changed %s %d times in the last 10 minutes.",
 	HEALTH_ERROR = "Smart mode stopped after an error. Type /reload, or /wildfps report for details.",
 	CAP_TARGET_TIP = "The game never draws more frames than your target: steadier, cooler and easier on the battery. With Balanced or Fidelity, spare time under the cap still goes into looks. Your own frame cap comes back when this is off.",
+	NAMEPLATES_CITY = "Turn off friendly nameplates in cities",
+	NAMEPLATES_CITY_TIP = "While Smart mode is on, friendly players' nameplates are hidden in cities. Your own nameplate setting comes back when you leave the city or turn this off.",
 	FLOOR = "Render scale minimum",
 	FLOOR_TIP = "Smart mode never lowers render scale below this.",
 	SCALE_MAX = "Render scale maximum",
@@ -2042,6 +2044,13 @@ function UI.CapRow(window, content, refresh)
 	if not (Smart and Smart.SetCap and Smart.Cap) then return end
 	local function battery() return Smart.Goal and Smart.Goal() == "battery" end
 	return smartCheckRow(window, content, { label = L.CAP_TARGET, tip = L.CAP_TARGET_TIP, isOn = Smart.Cap, setOn = Smart.SetCap, locked = battery, lockedHint = L.CAP_BATTERY }, refresh)
+end
+
+-- Friendly nameplates off in cities while Smart mode is on; nil while Smart has no such switch.
+function UI.NameplatesRow(window, content, refresh)
+	local Smart = ns.Smart
+	if not (Smart and Smart.SetHideFriendlyNameplates and Smart.HideFriendlyNameplates) then return end
+	return smartCheckRow(window, content, { label = L.NAMEPLATES_CITY, tip = L.NAMEPLATES_CITY_TIP, isOn = Smart.HideFriendlyNameplates, setOn = Smart.SetHideFriendlyNameplates }, refresh)
 end
 
 -- Change settings only when I enter a new area: ticked is the Smooth pace, unticked Balanced (Aggressive, set by
