@@ -1956,25 +1956,50 @@ local function syncCap()
 	longN = 0
 end
 
--- Friendly nameplates in cities: the option saves the player's own value once, writes 0 in a city while Smart mode
--- and the option are on, and puts the saved value back on leaving, on turning either off, or on restore.
-local NAMEPLATE_CVAR = "nameplateShowFriendly"
+-- Friendly nameplates in cities. Forever has no single friendly nameplate cvar: its client uses these separate ones.
+-- The option saves the player's own value of each once, writes 0 in a city while Smart mode and the option are on,
+-- and puts the saved values back on leaving, on turning either off, or on restore.
+local NAMEPLATE_CVARS = {
+	"nameplateShowFriendlyPlayers",
+	"nameplateShowFriendlyNpcs",
+	"nameplateShowFriendlyPlayerPets",
+	"nameplateShowFriendlyPlayerGuardians",
+	"nameplateShowFriendlyPlayerMinions",
+	"nameplateShowFriendlyPlayerTotems",
+	"SoftTargetNameplateFriend",
+}
+local NAMEPLATE_SET = {}
+for _, cvar in ipairs(NAMEPLATE_CVARS) do NAMEPLATE_SET[cvar:lower()] = true end
 local NAMEPLATES_REASON = "smart mode (friendly nameplates off in cities)"
 local function syncNameplates()
 	local smart, Apply = cfg(), ns.Apply
 	if not (smart and Apply and Apply.Write) then return end
-	local live = tonumber(getCVar(NAMEPLATE_CVAR))
+	local saved = type(smart.nameplatesWas) == "table" and smart.nameplatesWas or nil
 	if smart.enabled and smart.hideCityNameplates and currentLocKey() == "city" then
-		if live == nil then return end
-		if smart.nameplateWas == nil then smart.nameplateWas = live == 0 and 0 or 1 end
-		if live ~= 0 then pcall(Apply.Write, NAMEPLATE_CVAR, 0, NAMEPLATES_REASON) end
+		saved = saved or {}
+		for _, cvar in ipairs(NAMEPLATE_CVARS) do
+			local live = tonumber(getCVar(cvar))
+			if live ~= nil then
+				if saved[cvar] == nil then saved[cvar] = live == 0 and 0 or 1 end
+				if live ~= 0 then pcall(Apply.Write, cvar, 0, NAMEPLATES_REASON) end
+			end
+		end
+		smart.nameplatesWas = next(saved) and saved or nil
 		return
 	end
-	local saved = smart.nameplateWas
-	if saved == nil then return end
-	if live == saved then smart.nameplateWas = nil return end
-	pcall(Apply.Write, NAMEPLATE_CVAR, saved, "smart mode (friendly nameplates back)")
-	if tonumber(getCVar(NAMEPLATE_CVAR)) == saved then smart.nameplateWas = nil end
+	if not saved then return end
+	local left = false
+	for cvar, want in pairs(saved) do
+		local live = tonumber(getCVar(cvar))
+		if live ~= nil then
+			if live ~= want then
+				pcall(Apply.Write, cvar, want, "smart mode (friendly nameplates back)")
+				live = tonumber(getCVar(cvar))
+			end
+			if live ~= want then left = true end
+		end
+	end
+	if not left then smart.nameplatesWas = nil end
 end
 
 -- Re-reads the goal and pace for this place; a change is announced. Into Battery Saver, the profile comes back from
@@ -2552,7 +2577,7 @@ end)
 -- that comes inside our own write is ours (answering it wrote again, and again).
 ns.On("CVAR_UPDATE", function(name)
 	local key = type(name) == "string" and name:lower()
-	if key == NAMEPLATE_CVAR:lower() then syncNameplates() end
+	if NAMEPLATE_SET[key] then syncNameplates() end
 	if calm.capWriting or not ((key == "maxfps" or key == "usemaxfps") and capHolds()) then return end
 	local cap = cfg().ecoCap
 	if key == "maxfps" then
