@@ -12,7 +12,7 @@ Live behavior has not been tested yet. Use this list in the game after installin
 ## Install and first login
 
 - [ ] Remove the `WildCity`, `ForeverSmartGraphics`, `StutterAlert` and old `WildFPS` folders first.
-- [ ] WildFPS 3.0.3 appears in the AddOns list and in the minimap AddOns list.
+- [ ] WildFPS 3.1.0 appears in the AddOns list and in the minimap AddOns list.
 - [ ] No Lua errors appear on login or `/reload`.
 - [ ] Your old Forever Smart Graphics profiles, locations, Smart settings and target FPS are still there.
 - [ ] Your old StutterAlert history is copied into the performance monitor.
@@ -40,6 +40,14 @@ Live behavior has not been tested yet. Use this list in the game after installin
 - [ ] Hold left-click and drag it to a new place. Release. The new place is kept after `/reload`.
 - [ ] Left-click the readout without dragging. The Performance page opens.
 - [ ] Hover the readout: the tooltip shows the place, profile, FPS and latency (each in green or red, and each only once), Smart status, monitor severity, recent hitches, top stutter sources and last changes.
+
+## Friendly nameplates in cities
+
+- [ ] Smart mode page and Overview page show the checkbox **Turn off friendly nameplates in cities**.
+- [ ] Turn it on with Smart mode on. Enter Stormwind City: friendly player nameplates are hidden.
+- [ ] Leave the city for open world: your own friendly nameplate setting comes back.
+- [ ] Turn the checkbox off in a city: your own friendly nameplate setting comes back.
+- [ ] Turn Smart mode off in a city: your own friendly nameplate setting comes back.
 
 ## Performance monitor
 

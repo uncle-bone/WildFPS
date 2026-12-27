@@ -1956,10 +1956,32 @@ local function syncCap()
 	longN = 0
 end
 
+-- Friendly nameplates in cities: the option saves the player's own value once, writes 0 in a city while Smart mode
+-- and the option are on, and puts the saved value back on leaving, on turning either off, or on restore.
+local NAMEPLATE_CVAR = "nameplateShowFriendly"
+local NAMEPLATES_REASON = "smart mode (friendly nameplates off in cities)"
+local function syncNameplates()
+	local smart, Apply = cfg(), ns.Apply
+	if not (smart and Apply and Apply.Write) then return end
+	local live = tonumber(getCVar(NAMEPLATE_CVAR))
+	if smart.enabled and smart.hideCityNameplates and currentLocKey() == "city" then
+		if live == nil then return end
+		if smart.nameplateWas == nil then smart.nameplateWas = live == 0 and 0 or 1 end
+		if live ~= 0 then pcall(Apply.Write, NAMEPLATE_CVAR, 0, NAMEPLATES_REASON) end
+		return
+	end
+	local saved = smart.nameplateWas
+	if saved == nil then return end
+	if live == saved then smart.nameplateWas = nil return end
+	pcall(Apply.Write, NAMEPLATE_CVAR, saved, "smart mode (friendly nameplates back)")
+	if tonumber(getCVar(NAMEPLATE_CVAR)) == saved then smart.nameplateWas = nil end
+end
+
 -- Re-reads the goal and pace for this place; a change is announced. Into Battery Saver, the profile comes back from
 -- anything Smart had raised above it.
 local function syncMode()
 	syncCap()
+	syncNameplates()
 	local key = activeMode().name
 	if key == modeShown then return end
 	local intoBattery = modeShown ~= nil and activeMode().battery
@@ -2025,6 +2047,7 @@ function Smart.SetEnabled(on)
 	state.status = smart.enabled and "warming" or "off"
 	if smart.enabled then openRegion() end
 	syncCap()
+	syncNameplates()
 	if was and not smart.enabled then restoreKnobs() end
 	refresh("smart")
 	notify(true)
@@ -2055,6 +2078,21 @@ end
 function Smart.Cap()
 	local smart = cfg()
 	return not not (smart and smart.capAtTarget)
+end
+
+-- Friendly nameplates off in cities while Smart mode is on.
+function Smart.HideFriendlyNameplates()
+	local smart = cfg()
+	return not not (smart and smart.hideCityNameplates)
+end
+
+function Smart.SetHideFriendlyNameplates(on)
+	local smart = cfg()
+	if not smart then return false end
+	smart.hideCityNameplates = on and true or nil
+	syncNameplates()
+	notify(true)
+	return Smart.HideFriendlyNameplates()
 end
 
 function Smart.Goal(key) return goalKey(key or currentLocKey()) end
@@ -2514,6 +2552,7 @@ end)
 -- that comes inside our own write is ours (answering it wrote again, and again).
 ns.On("CVAR_UPDATE", function(name)
 	local key = type(name) == "string" and name:lower()
+	if key == NAMEPLATE_CVAR:lower() then syncNameplates() end
 	if calm.capWriting or not ((key == "maxfps" or key == "usemaxfps") and capHolds()) then return end
 	local cap = cfg().ecoCap
 	if key == "maxfps" then
@@ -2653,6 +2692,7 @@ end)
 -- After a fight: a warm-up before the next decision.
 ns.On("FSG_COMBAT_END", function()
 	syncCap()
+	syncNameplates()
 	if Smart.Enabled() then
 		fight.learn()
 		warm(true)

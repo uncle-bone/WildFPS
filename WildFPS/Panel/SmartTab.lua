@@ -1,5 +1,6 @@
 -- WildFPS "Smart mode" page. Row pattern adapted from Forever Controller
--- Tweaks' Tweaks tab (MIT, same author). What Smart mode does; its switch, target, Cap FPS at my target, goal (with
+-- Tweaks' Tweaks tab (MIT, same author). What Smart mode does; its switch, target, Cap FPS at my target, friendly
+-- nameplates off in cities, goal (with
 -- its line under it), Change settings only when I enter a new area, and render scale minimum and maximum; what it is
 -- doing right now; what it learned per location (Save as profile, Reset, Reset all), the places that lagged, worst
 -- first (Forget), and Advanced (Measure this machine, which starts ns.Calibrate.Measure), all folded. A, X and a
@@ -170,6 +171,7 @@ local function build(content, win)
 	page.enable.onClick = toggle
 	page.target = sliderRow(content, L.TARGET, TARGET_MIN, TARGET_MAX, TARGET_STEP, nudgeTarget, setTarget)
 	page.cap = UI.CapRow(window, content, refresh)
+	page.nameplates = UI.NameplatesRow(window, content, refresh)
 	if UI.SmartList("goal") then page.goal = UI.SmartPicker(window, content, "goal", refresh) end
 	page.pace = UI.PaceRow(window, content, refresh)
 	page.floor = sliderRow(content, L.FLOOR, FLOOR_MIN, FLOOR_MAX, 1, nudgeFloor, function(value) setFloor(value < FLOOR_STEP * 7 and FLOOR_MIN or math.floor(value / FLOOR_STEP + 0.5) * FLOOR_STEP) end)
@@ -374,7 +376,7 @@ local function refreshPage(content)
 	content.target.slider:Set(value, tostring(value))
 	flow:Add(content.target, N.ROW_H)
 	nodes[#nodes + 1] = sliderNode(content.target, L.TARGET, L.TARGET_TIP, nudgeTarget)
-	for _, kind in ipairs({ "cap", "goal", "pace" }) do
+	for _, kind in ipairs({ "cap", "nameplates", "goal", "pace" }) do
 		if content[kind] then content[kind].Draw(flow, nodes, true) end
 	end
 	local floor = floorPercent()

@@ -234,6 +234,7 @@ local function build(content, win)
 		page.target = UI.SettingRow(content, L.TARGET)
 		UI.RowSlider(page.target, TARGET_MIN, TARGET_MAX, TARGET_STEP, nudgeTarget, setTarget)
 		page.cap = UI.CapRow(window, content, refresh)
+		page.nameplates = UI.NameplatesRow(window, content, refresh)
 		if UI.SmartList("goal") then page.goal = UI.SmartPicker(window, content, "goal", refresh) end
 		page.pace = UI.PaceRow(window, content, refresh)
 		page.limitLines = UI.BottleneckLines(content)
@@ -377,6 +378,7 @@ local function refreshPage(content)
 		flow:Add(content.target, N.ROW_H)
 		if not off then nodes[#nodes + 1] = rowNode(content.target, nil, { title = L.TARGET, lines = { L.TARGET_TIP, UI.ByMode(L.STEPPER_TIP, L.SLIDER_TIP_MOUSE) }, side = "above" }, { noSide = true, onDir = nudgeTarget }) end
 		if content.cap then content.cap.Draw(flow, nodes, not off) end
+		if content.nameplates then content.nameplates.Draw(flow, nodes, not off) end
 
 		for _, kind in ipairs({ "goal", "pace" }) do
 			if content[kind] then content[kind].Draw(flow, nodes, smartOn and not (busy or off)) end

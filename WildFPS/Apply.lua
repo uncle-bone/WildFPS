@@ -745,7 +745,10 @@ function ns.Report()
 	table.sort(limits)
 	add("Machine limits", limits[1] and table.concat(limits, ", ") or "none")
 	local refused = {}
-	for cvar in pairs(db.unsupported) do refused[#refused + 1] = Catalog.Get(cvar).label end
+	for cvar in pairs(db.unsupported) do
+		local entry = Catalog.Get(cvar)
+		refused[#refused + 1] = entry and entry.label or tostring(cvar)
+	end
 	table.sort(refused)
 	add("Settings this machine refused", refused[1] and table.concat(refused, ", ") or "none")
 	add("Values the game does not offer here", notOffered())

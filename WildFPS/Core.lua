@@ -263,6 +263,10 @@ local function repairSmart(db, fix, older)
 	-- 1.0.0's Eco goal is Battery Saver (1.1.0): a rename, not damage, so no "repaired" line.
 	if smart.goal == "eco" then smart.goal = "battery" end
 	smart.capAtTarget = smart.capAtTarget == true or nil
+	smart.hideCityNameplates = smart.hideCityNameplates == true or nil
+	local nameplateWas = tonumber(smart.nameplateWas)
+	if smart.nameplateWas ~= nil and nameplateWas ~= 0 and nameplateWas ~= 1 then fix("smart.nameplateWas") end
+	smart.nameplateWas = (nameplateWas == 0 or nameplateWas == 1) and nameplateWas or nil
 	smart.raidSetWas = smart.raidSetWas == true or nil
 	smart.measureOffered = smart.measureOffered == true or nil
 	if smart.goal ~= nil and not GOALS[smart.goal] then fix("smart.goal") end

@@ -1,6 +1,9 @@
 -- Release notes shown once after each update.
 local _, ns = ...
 ns.NEWS = {
+	{ version = "3.1.0", date = "2026-12-27", blocks = {
+		{ "b", "New Smart mode option: Turn off friendly nameplates in cities. It is on the Smart mode page and the Overview page. While Smart mode is on, friendly players' nameplates are hidden in cities. Your own setting comes back when you leave a city or turn the option off.", 1 },
+	} },
 	{ version = "3.0.3", date = "2026-12-26", blocks = {
 		{ "b", "Fixed: hovering the minimap FPS and latency readout could show a Lua error when the list of recent hitches contained a game hitch. The cause name now reads the right text table.", 1 },
 		{ "b", "The Performance page recent hitches list uses the same fix.", 1 },
