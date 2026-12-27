@@ -63,7 +63,7 @@ local toc = (assert(read("WildFPS/WildFPS.toc"), "WildFPS/WildFPS.toc is missing
 
 -- TOC metadata
 local version = (toc:match("## Version:%s*([^\n]+)") or ""):gsub("%s+$", "")
-check("TOC version is 3.1.0", version == "3.1.0", version)
+check("TOC version is 3.1.1", version == "3.1.1", version)
 local interface = toc:match("## Interface:%s*([^\n]+)") or ""
 check("TOC supports interface 16001", interface:find("16001", 1, true) ~= nil, interface)
 check("TOC supports interface 16002", interface:find("16002", 1, true) ~= nil, interface)
@@ -239,17 +239,19 @@ check("Location hearth guess also knows capital names", loc:find("not isCapitalN
 
 -- Friendly nameplates off in cities (Smart mode option)
 local smart = read("WildFPS/Smart.lua") or ""
-check("Smart saves the friendly nameplate cvar", smart:find('NAMEPLATE_CVAR = "nameplateShowFriendly"', 1, true) ~= nil)
-check("Smart turns friendly nameplates off in cities", smart:find("Apply.Write, NAMEPLATE_CVAR, 0", 1, true) ~= nil)
-check("Smart puts the saved friendly nameplate value back", smart:find("Apply.Write, NAMEPLATE_CVAR, saved", 1, true) ~= nil)
+check("Smart uses the Forever friendly nameplate cvars", smart:find('"nameplateShowFriendlyPlayers"', 1, true) ~= nil and smart:find('"nameplateShowFriendlyNpcs"', 1, true) ~= nil and smart:find('"nameplateShowFriendlyPlayerPets"', 1, true) ~= nil and smart:find('"SoftTargetNameplateFriend"', 1, true) ~= nil and smart:find('"nameplateShowFriendly"', 1, true) == nil)
+check("Smart turns friendly nameplates off in cities", smart:find("pcall(Apply.Write, cvar, 0, NAMEPLATES_REASON)", 1, true) ~= nil)
+check("Smart puts the saved friendly nameplate values back", smart:find("pcall(Apply.Write, cvar, want, \"smart mode (friendly nameplates back)\")", 1, true) ~= nil)
 check("Smart has the nameplate option switch", smart:find("function Smart.SetHideFriendlyNameplates(on)", 1, true) ~= nil and smart:find("function Smart.HideFriendlyNameplates()", 1, true) ~= nil)
-check("Smart restores nameplates on leaving, combat end and CVAR change", smart:find('if key == NAMEPLATE_CVAR:lower() then syncNameplates() end', 1, true) ~= nil and smart:find("syncNameplates()", 1, true) ~= nil)
-check("Core repairs the nameplate option and saved value", core:find("smart.hideCityNameplates = smart.hideCityNameplates == true or nil", 1, true) ~= nil and core:find("smart.nameplateWas", 1, true) ~= nil)
+check("Smart restores nameplates on leaving, combat end and CVAR change", smart:find('if NAMEPLATE_SET[key] then syncNameplates() end', 1, true) ~= nil and smart:find("syncNameplates()", 1, true) ~= nil)
+check("Core repairs the nameplate option and saved values", core:find("smart.hideCityNameplates = smart.hideCityNameplates == true or nil", 1, true) ~= nil and core:find("smart.nameplatesWas", 1, true) ~= nil and core:find("smart.nameplateWas = nil", 1, true) ~= nil)
 check("Smart page and Overview show the nameplate checkbox", has("WildFPS/Panel/SmartTab.lua", "UI.NameplatesRow") and has("WildFPS/Panel/OverviewTab.lua", "UI.NameplatesRow"))
 check("Shared defines the nameplate row and text", has("WildFPS/Panel/Shared.lua", "function UI.NameplatesRow") and has("WildFPS/Panel/Shared.lua", 'NAMEPLATES_CITY = "Turn off friendly nameplates in cities"') and has("WildFPS/Panel/Shared.lua", "NAMEPLATES_CITY_TIP"))
 
 -- News, docs, license
 local news = read("WildFPS/NewsData.lua") or ""
+check("News has a 3.1.1 entry", news:find('version = "3.1.1"', 1, true) ~= nil)
+check("News 3.1.1 names the Forever nameplate cvars fix", news:find("friendly nameplate settings the Forever client uses", 1, true) ~= nil)
 check("News has a 3.1.0 entry", news:find('version = "3.1.0"', 1, true) ~= nil)
 check("News 3.1.0 names friendly nameplates in cities", news:find("friendly nameplates in cities", 1, true) ~= nil)
 check("News has a 3.0.3 entry", news:find('version = "3.0.3"', 1, true) ~= nil)
@@ -267,7 +269,7 @@ check("License credits Forever Smart Graphics", license:find("Forever Smart Grap
 check("License credits StutterAlert", license:find("StutterAlert", 1, true) ~= nil)
 check("License has uncle-bone copyright", license:find("Copyright (c) 2026 uncle-bone", 1, true) ~= nil)
 local readme = read("README.md") or ""
-check("README is for 3.1.0", readme:find("WildFPS 3.1.0", 1, true) ~= nil)
+check("README is for 3.1.1", readme:find("WildFPS 3.1.1", 1, true) ~= nil)
 check("README names Forever Smart Graphics", readme:find("Forever Smart Graphics 1.1.1", 1, true) ~= nil)
 check("README says StutterAlert is included as one addon", readme:find("as one addon", 1, true) ~= nil)
 check("README does not describe old adaptive addon", not readme:find("WoW Forever Adaptive Graphics", 1, true))
@@ -286,7 +288,7 @@ for _, entry in ipairs(luaFiles) do
 end
 check("No old author contact in addon code", #badAuthor == 0, table.concat(badAuthor, ", "))
 check("TOC has no old author", not toc:find("HouseLegend", 1, true) and not toc:find("racha", 1, true))
-check("TOC version label matches 3.1.0 style", version == "3.1.0")
+check("TOC version label matches 3.1.1 style", version == "3.1.1")
 
 print(string.format("%d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

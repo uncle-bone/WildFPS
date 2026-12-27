@@ -1,6 +1,9 @@
 -- Release notes shown once after each update.
 local _, ns = ...
 ns.NEWS = {
+	{ version = "3.1.1", date = "2026-12-27", blocks = {
+		{ "b", "Fixed: Turn off friendly nameplates in cities did nothing in 3.1.0. It now changes the friendly nameplate settings the Forever client uses (friendly players, friendly NPCs, pets, guardians, minions, totems and soft targets) and puts your own values back when you leave a city or turn it off.", 1 },
+	} },
 	{ version = "3.1.0", date = "2026-12-27", blocks = {
 		{ "b", "New Smart mode option: Turn off friendly nameplates in cities. It is on the Smart mode page and the Overview page. While Smart mode is on, friendly players' nameplates are hidden in cities. Your own setting comes back when you leave a city or turn the option off.", 1 },
 	} },

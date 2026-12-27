@@ -264,9 +264,15 @@ local function repairSmart(db, fix, older)
 	if smart.goal == "eco" then smart.goal = "battery" end
 	smart.capAtTarget = smart.capAtTarget == true or nil
 	smart.hideCityNameplates = smart.hideCityNameplates == true or nil
-	local nameplateWas = tonumber(smart.nameplateWas)
-	if smart.nameplateWas ~= nil and nameplateWas ~= 0 and nameplateWas ~= 1 then fix("smart.nameplateWas") end
-	smart.nameplateWas = (nameplateWas == 0 or nameplateWas == 1) and nameplateWas or nil
+	-- 3.1.0 tried one cvar Forever does not have; 3.1.1 saves one value per friendly nameplate cvar (0 or 1).
+	smart.nameplateWas = nil
+	if smart.nameplatesWas ~= nil and type(smart.nameplatesWas) ~= "table" then fix("smart.nameplatesWas") end
+	local nameplatesWas = {}
+	for cvar, value in pairs(asTable(smart.nameplatesWas)) do
+		local v = tonumber(value)
+		if type(cvar) == "string" and (v == 0 or v == 1) then nameplatesWas[cvar] = v else fix("smart.nameplatesWas." .. tostring(cvar)) end
+	end
+	smart.nameplatesWas = next(nameplatesWas) and nameplatesWas or nil
 	smart.raidSetWas = smart.raidSetWas == true or nil
 	smart.measureOffered = smart.measureOffered == true or nil
 	if smart.goal ~= nil and not GOALS[smart.goal] then fix("smart.goal") end
